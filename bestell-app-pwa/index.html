@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bestell-App</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#111827">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="row" style="align-items:center; justify-content:space-between;">
+        <h1>Bestell-App <span class="badge">PWA</span></h1>
+        <div class="small">Zum Startbildschirm hinzufügen für App-Gefühl.</div>
+      </div>
+
+      <h2>Produkte</h2>
+      <div id="itemList"></div>
+      <div class="row" style="margin-top:8px;">
+        <button id="addItem" class="secondary">Artikel hinzufügen</button>
+        <div style="text-align:right; font-weight:700;">Summe: <span id="subtotal">0.00 €</span></div>
+      </div>
+
+      <hr>
+
+      <h2>Kundendaten</h2>
+      <div class="grid">
+        <div>
+          <label for="custName">Name</label>
+          <input id="custName" class="input" placeholder="Vor- und Nachname">
+        </div>
+        <div>
+          <label for="custPhone">Telefon</label>
+          <input id="custPhone" class="input" placeholder="+49 ...">
+        </div>
+        <div style="grid-column:1 / span 2">
+          <label for="custAddr">Adresse</label>
+          <input id="custAddr" class="input" placeholder="Straße, PLZ, Ort">
+        </div>
+        <div style="grid-column:1 / span 2">
+          <label for="custNotes">Hinweise</label>
+          <textarea id="custNotes" class="input" rows="3" placeholder="Lieferzeit, Allergien, etc."></textarea>
+        </div>
+      </div>
+
+      <h2>Absenden</h2>
+      <div class="row">
+        <button id="btnWhatsApp" class="primary">Per WhatsApp senden</button>
+        <button id="btnEmail" class="secondary">Per E‑Mail senden</button>
+      </div>
+
+      <p class="small" style="margin-top:8px;">
+        E‑Mail‑Versand nutzt einen Form‑Endpoint (Formspree/Formsubmit). In <strong>app.js</strong> die Felder
+        <code>business.phone</code> und <code>formEndpoint</code> anpassen.
+      </p>
+    </div>
+
+    <footer>
+      © <span id="year"></span> Bestell-App • Offlinefähig • Kostenlos hostbar
+    </footer>
+  </div>
+
+  <div class="toast"></div>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
